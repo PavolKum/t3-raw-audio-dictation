@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 340" width="920" height="340" role="img" aria-label="Stock STT Dictation vs Raw WAV Direct Pipeline Comparison">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#13171D"/>
+      <stop offset="100%" stop-color="#1B2028"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFC21A"/>
+      <stop offset="100%" stop-color="#5CC8E8"/>
+    </linearGradient>
+    <linearGradient id="loss" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FF2E7E"/>
+      <stop offset="100%" stop-color="#9A4A64"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="920" height="340" rx="16" fill="url(#bg)" stroke="#353B45" stroke-width="1.5"/>
+
+  <!-- Title -->
+  <text x="32" y="40" fill="#F3EEE3" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="18" font-weight="700" letter-spacing="0.4">WHY RAW .WAV BEATS TRANSCRIPTION</text>
+  <text x="32" y="60" fill="#A39E94" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="12.5">Keep the full acoustic bandwidth of your voice instead of compressing it down to flat text.</text>
+
+  <!-- Row 1: Stock STT -->
+  <rect x="28" y="84" width="864" height="104" rx="12" fill="#23282F" stroke="#3E2A33" stroke-width="1.2"/>
+  <rect x="28" y="84" width="5" height="104" rx="2" fill="#FF2E7E"/>
+  <text x="48" y="108" fill="#FF6EA4" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">STOCK DICTATION (STT / WHISPER)</text>
+
+  <!-- Stock boxes -->
+  <rect x="48" y="120" width="145" height="48" rx="8" fill="#181D24" stroke="#353B45"/>
+  <text x="120" y="141" text-anchor="middle" fill="#F3EEE3" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="12.5" font-weight="600">Your Voice</text>
+  <text x="120" y="157" text-anchor="middle" fill="#A39E94" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="10.5">tone · pauses · emphasis</text>
+
+  <path d="M198 144 H232" stroke="#FF2E7E" stroke-width="2" stroke-dasharray="4 3"/>
+  <polygon points="232,139 242,144 232,149" fill="#FF2E7E"/>
+
+  <rect x="246" y="120" width="205" height="48" rx="8" fill="#2F1B24" stroke="#FF2E7E" stroke-width="1.2"/>
+  <text x="348" y="141" text-anchor="middle" fill="#FF6EA4" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="12.5" font-weight="700">STT Bottleneck (Lossy)</text>
+  <text x="348" y="157" text-anchor="middle" fill="#D4A6B8" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="10.5">strips prosody · mangles mixed langs</text>
+
+  <path d="M456 144 H490" stroke="#A39E94" stroke-width="2"/>
+  <polygon points="490,139 500,144 490,149" fill="#A39E94"/>
+
+  <rect x="504" y="120" width="165" height="48" rx="8" fill="#181D24" stroke="#353B45"/>
+  <text x="586" y="141" text-anchor="middle" fill="#A39E94" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="12.5" font-weight="600">Flattened Text</text>
+  <text x="586" y="157" text-anchor="middle" fill="#7D7971" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="10.5">bleeds background audio</text>
+
+  <path d="M674 144 H708" stroke="#A39E94" stroke-width="2"/>
+  <polygon points="708,139 718,144 708,149" fill="#A39E94"/>
+
+  <rect x="722" y="120" width="150" height="48" rx="8" fill="#181D24" stroke="#353B45"/>
+  <text x="797" y="141" text-anchor="middle" fill="#A39E94" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="12.5" font-weight="600">Agent Reads Text</text>
+  <text x="797" y="157" text-anchor="middle" fill="#7D7971" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="10.5">nuance already gone</text>
+
+  <!-- Row 2: Raw WAV Direct -->
+  <rect x="28" y="206" width="864" height="110" rx="12" fill="#23282F" stroke="#4D4325" stroke-width="1.4"/>
+  <rect x="28" y="206" width="5" height="110" rx="2" fill="#FFC21A"/>
+  <text x="48" y="230" fill="#FFC21A" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">RAW .WAV DIRECT (THIS REPO)</text>
+  <rect x="255" y="216" width="150" height="20" rx="10" fill="#2C281C" stroke="#FFC21A" stroke-opacity="0.5"/>
+  <text x="330" y="230" text-anchor="middle" fill="#FFC21A" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="10.5" font-weight="700">100ms FSYNC STREAM</text>
+
+  <rect x="48" y="246" width="145" height="50" rx="8" fill="#181D24" stroke="#FFC21A" stroke-opacity="0.55"/>
+  <text x="120" y="267" text-anchor="middle" fill="#F3EEE3" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="12.5" font-weight="600">Your Voice</text>
+  <text x="120" y="283" text-anchor="middle" fill="#FFC21A" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="10.5">16 kHz PCM + 300ms tail</text>
+
+  <path d="M198 271 H232" stroke="url(#gold)" stroke-width="2.5"/>
+  <polygon points="232,266 242,271 232,276" fill="#FFC21A"/>
+
+  <rect x="246" y="246" width="205" height="50" rx="8" fill="#1A262E" stroke="#5CC8E8" stroke-width="1.2"/>
+  <text x="348" y="267" text-anchor="middle" fill="#9CE0F5" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="12.5" font-weight="700">Live Disk .wav (fsync)</text>
+  <text x="348" y="283" text-anchor="middle" fill="#A39E94" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="10.5">crash-safe · zero lost braindumps</text>
+
+  <path d="M456 271 H490" stroke="url(#gold)" stroke-width="2.5"/>
+  <polygon points="490,266 500,271 490,276" fill="#5CC8E8"/>
+
+  <rect x="504" y="246" width="165" height="50" rx="8" fill="#181D24" stroke="#5CC8E8" stroke-opacity="0.5"/>
+  <text x="586" y="267" text-anchor="middle" fill="#F3EEE3" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="12.5" font-weight="600">1-Click Send Path</text>
+  <text x="586" y="283" text-anchor="middle" fill="#5CC8E8" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="10.5">no schema changes needed</text>
+
+  <path d="M674 271 H708" stroke="url(#gold)" stroke-width="2.5"/>
+  <polygon points="708,266 718,271 708,276" fill="#5CC8E8"/>
+
+  <rect x="722" y="246" width="150" height="50" rx="8" fill="#2A2619" stroke="#FFC21A" stroke-width="1.4"/>
+  <text x="797" y="267" text-anchor="middle" fill="#FFC21A" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="12.5" font-weight="700">Native Audio Tokens</text>
+  <text x="797" y="283" text-anchor="middle" fill="#F3EEE3" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="10.5">hears YOU + context</text>
+</svg>

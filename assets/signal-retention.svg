@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 285" width="920" height="285" role="img" aria-label="Signal Retention Matrix: Stock STT vs Raw WAV Direct">
+  <rect width="920" height="285" rx="16" fill="#13171D" stroke="#353B45" stroke-width="1.5"/>
+
+  <text x="32" y="38" fill="#F3EEE3" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="16" font-weight="700" letter-spacing="0.4">WHAT SURVIVES TO THE MODEL</text>
+  <rect x="655" y="20" width="12" height="12" rx="3" fill="#FF2E7E"/>
+  <text x="674" y="31" fill="#A39E94" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="11.5">Stock Whisper STT</text>
+  <rect x="795" y="20" width="12" height="12" rx="3" fill="#FFC21A"/>
+  <text x="814" y="31" fill="#F3EEE3" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="11.5" font-weight="600">Raw .WAV</text>
+
+  <!-- Row 1 -->
+  <text x="32" y="82" fill="#F3EEE3" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="12.5" font-weight="600">Tone, hesitation &amp; emphasis</text>
+  <rect x="290" y="68" width="520" height="10" rx="5" fill="#23282F"/>
+  <rect x="290" y="68" width="42" height="10" rx="5" fill="#FF2E7E"/>
+  <text x="824" y="77" fill="#FF6EA4" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="11">Stripped</text>
+  <rect x="290" y="82" width="520" height="10" rx="5" fill="#23282F"/>
+  <rect x="290" y="82" width="500" height="10" rx="5" fill="#FFC21A"/>
+  <text x="824" y="91" fill="#FFC21A" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="11" font-weight="700">Intact</text>
+
+  <!-- Row 2 -->
+  <text x="32" y="128" fill="#F3EEE3" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="12.5" font-weight="600">Mid-sentence language switching</text>
+  <rect x="290" y="114" width="520" height="10" rx="5" fill="#23282F"/>
+  <rect x="290" y="114" width="120" height="10" rx="5" fill="#FF2E7E"/>
+  <text x="824" y="123" fill="#FF6EA4" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="11">Mangled</text>
+  <rect x="290" y="128" width="520" height="10" rx="5" fill="#23282F"/>
+  <rect x="290" y="128" width="495" height="10" rx="5" fill="#FFC21A"/>
+  <text x="824" y="137" fill="#FFC21A" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="11" font-weight="700">Seamless</text>
+
+  <!-- Row 3 -->
+  <text x="32" y="174" fill="#F3EEE3" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="12.5" font-weight="600">Cocktail-party separation (TV/music)</text>
+  <rect x="290" y="160" width="520" height="10" rx="5" fill="#23282F"/>
+  <rect x="290" y="160" width="95" height="10" rx="5" fill="#FF2E7E"/>
+  <text x="824" y="169" fill="#FF6EA4" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="11">Bleeds in</text>
+  <rect x="290" y="174" width="520" height="10" rx="5" fill="#23282F"/>
+  <rect x="290" y="174" width="485" height="10" rx="5" fill="#5CC8E8"/>
+  <text x="824" y="183" fill="#5CC8E8" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="11" font-weight="700">Separated</text>
+
+  <!-- Row 4 -->
+  <text x="32" y="220" fill="#F3EEE3" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="12.5" font-weight="600">Crash / reload / Esc survival</text>
+  <rect x="290" y="206" width="520" height="10" rx="5" fill="#23282F"/>
+  <rect x="290" y="206" width="28" height="10" rx="5" fill="#FF2E7E"/>
+  <text x="824" y="215" fill="#FF6EA4" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="11">Lost</text>
+  <rect x="290" y="220" width="520" height="10" rx="5" fill="#23282F"/>
+  <rect x="290" y="220" width="520" height="10" rx="5" fill="#5CC8E8"/>
+  <text x="824" y="229" fill="#5CC8E8" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="11" font-weight="700">fsync'd</text>
+
+  <text x="32" y="264" fill="#7D7971" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="11">Qualitative comparison based on real daily coding sessions with local Whisper small.en vs. native audio-capable frontier models.</text>
+</svg>
