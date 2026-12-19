@@ -1,7 +1,10 @@
 # t3-raw-audio-dictation
 
-**Stop compressing your voice down to flat text.**  
-A zero-dependency skill + reference bridge for wiring **crash-safe raw `.wav` dictation** into a [T3 Code](https://github.com/pingdotgg/t3code) fork (or any local Electron/web agent UI), so native audio models actually *hear* your pauses, emphasis, language switches, and background context.
+**Talk to your coding agent — not to a transcription box.**
+
+Ten minutes ago I hit record to ask my agent to publish this repo, got caught up in the track playing in my room, let the bridge play out so it could hear it too, spoke the command right over the vocals — and it caught both cleanly.
+
+Stock dictation flattens your voice down to dry text before the model ever sees it, throwing away pauses, emphasis, hesitations, mixed languages, and room context. This repo lets native audio models actually **hear** your raw `.wav` directly inside a [T3 Code](https://github.com/pingdotgg/t3code) fork (or any local agent UI).
 
 ![Live Demo: Raw WAV dictation separating 3 simultaneous audio layers](assets/demo-live.gif)
 
