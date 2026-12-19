@@ -3,15 +3,15 @@
 **Stop compressing your voice down to flat text.**  
 A zero-dependency skill + reference bridge for wiring **crash-safe raw `.wav` dictation** into a [T3 Code](https://github.com/pingdotgg/t3code) fork (or any local Electron/web agent UI), so native audio models actually *hear* your pauses, emphasis, language switches, and background context.
 
-![Stock STT vs Raw WAV Pipeline](assets/pipeline-comparison.svg)
+![Live Demo: Raw WAV dictation separating 3 simultaneous audio layers](assets/demo-live.gif)
+
+*One mic recording, three simultaneous layers (my voice + a tech walkthrough video + background music) — separated cleanly with zero Whisper. ([Download MP4 with audio](assets/demo-live.mp4))*
 
 ---
 
-## Live Demo
+## How it works
 
-> **Screen recording coming next** — speaking a real coding request with background music/video playing, hitting **Send** in one click, and watching the agent cleanly separate my voice from the background audio.
-
-<!-- Drop demo.mp4 / demo.gif into assets/ and embed here once recorded -->
+![Stock STT vs Raw WAV Pipeline](assets/pipeline-comparison.svg)
 
 ---
 
