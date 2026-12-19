@@ -8,6 +8,7 @@ import {
   MIN_PCM_BYTES,
   SAMPLE_RATE,
   buildClipFilename,
+  createWavStreamWriter,
   encodeWav16k,
   saveWavClip,
   synthesizeDemoChime,
@@ -64,4 +65,32 @@ test("saveWavClip writes a valid synthetic clip and returns a clean prompt strin
 test("buildClipFilename formats timestamps deterministically", () => {
   const name = buildClipFilename(new Date(2026, 0, 2, 3, 4, 5));
   assert.match(name, /^20260102-030405-[0-9a-f]{8}\.wav$/);
+});
+
+test("createWavStreamWriter keeps a valid playable WAV on disk mid-stream and on cancel", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "raw-audio-stream-"));
+  try {
+    const writer = createWavStreamWriter({ dir });
+    const chunkA = synthesizeDemoChime(0.2);
+    const chunkB = synthesizeDemoChime(0.2);
+
+    writer.append(chunkA);
+    // Simulate a crash or power cut right after chunk A (before finish() is called):
+    const midFile = fs.readFileSync(writer.filePath);
+    assert.equal(midFile.toString("ascii", 0, 4), "RIFF");
+    assert.equal(midFile.toString("ascii", 8, 12), "WAVE");
+    assert.equal(midFile.readUInt32LE(4), 36 + chunkA.length * 2);
+    assert.equal(midFile.readUInt32LE(40), chunkA.length * 2);
+    assert.equal(midFile.byteLength, 44 + chunkA.length * 2);
+
+    writer.append(chunkB);
+    // Even if cancelled due to a UI glitch, the recorded audio stays on disk.
+    const finished = writer.finish({ cancelled: true });
+    assert.equal(finished.kept, true);
+    assert.equal(finished.prompt, "");
+    assert.equal(finished.dataBytes, (chunkA.length + chunkB.length) * 2);
+    assert.equal(fs.statSync(finished.filePath).size, 44 + finished.dataBytes);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });

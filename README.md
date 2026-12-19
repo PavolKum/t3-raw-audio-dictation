@@ -11,13 +11,15 @@ Standard voice dictation compresses a high-bandwidth spoken idea back down to pl
 ## How it works (local path handoff vs native attachments)
 
 ```
-Mic (AudioWorklet, 16 kHz mono Float32 PCM)
+Mic (AudioWorklet, 16 kHz mono Float32 PCM, ~100ms chunks)
+  -> Record start: open VOICE_CLIP_DIR/<timestamp>-<id>.wav immediately on disk
+  -> Every ~100ms: append 16-bit PCM, patch WAV header lengths, fsync (crash/power-cut safe)
   -> Stop + 300ms tail buffer (so the last word isn't clipped)
-  -> Local Electron IPC bridge (or localhost endpoint)
-  -> Encode 16-bit PCM RIFF/WAV -> save to VOICE_CLIP_DIR/<timestamp>-<id>.wav
   -> Insert into composer: "Listen to my voice note and respond: <path>.wav"
   -> Audio-capable local agent reads the .wav directly
 ```
+
+Why streaming directly to disk matters: braindumps take mental energy and are painful to lose if the UI glitches, reloads, or cancels mid-sentence. Flushing each 100ms chunk with updated WAV header sizes and `fsync` means even a hard crash or power cut leaves a valid, playable `.wav` up to the last fraction of a second.
 
 Two intentional boundaries to understand up front:
 

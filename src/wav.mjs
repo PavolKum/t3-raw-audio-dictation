@@ -31,23 +31,12 @@ export function validatePcmInput(pcm) {
 }
 
 /**
- * Encode 16 kHz mono Float32 PCM into a standard 16-bit signed PCM RIFF/WAV buffer.
- * @param {ArrayBuffer | Float32Array} pcm
+ * Build a 44-byte RIFF/WAVE header for 16 kHz mono 16-bit PCM of length `dataBytes`.
+ * @param {number} dataBytes
  * @returns {Buffer}
  */
-export function encodeWav16k(pcm) {
-  validatePcmInput(pcm);
-  const floats =
-    pcm instanceof Float32Array
-      ? pcm
-      : new Float32Array(
-          pcm instanceof ArrayBuffer ? pcm : pcm.buffer,
-          pcm instanceof ArrayBuffer ? 0 : pcm.byteOffset,
-          pcm.byteLength / BYTES_PER_FLOAT32,
-        );
-  const dataBytes = floats.length * 2;
-  const buf = Buffer.allocUnsafe(44 + dataBytes);
-
+export function buildWavHeader(dataBytes) {
+  const buf = Buffer.allocUnsafe(44);
   buf.write("RIFF", 0);
   buf.writeUInt32LE(36 + dataBytes, 4);
   buf.write("WAVE", 8);
@@ -61,14 +50,123 @@ export function encodeWav16k(pcm) {
   buf.writeUInt16LE(BITS_PER_SAMPLE, 34);
   buf.write("data", 36);
   buf.writeUInt32LE(dataBytes, 40);
+  return buf;
+}
 
+/**
+ * Convert 16 kHz mono Float32 PCM samples into signed 16-bit little-endian PCM bytes.
+ * @param {ArrayBuffer | Float32Array} pcm
+ * @returns {Buffer}
+ */
+export function encodePcmInt16(pcm) {
+  validatePcmInput(pcm);
+  const floats =
+    pcm instanceof Float32Array
+      ? pcm
+      : new Float32Array(
+          pcm instanceof ArrayBuffer ? pcm : pcm.buffer,
+          pcm instanceof ArrayBuffer ? 0 : pcm.byteOffset,
+          pcm.byteLength / BYTES_PER_FLOAT32,
+        );
+  const out = Buffer.allocUnsafe(floats.length * 2);
   for (let i = 0; i < floats.length; i++) {
     const raw = floats[i];
     const clamped = Number.isFinite(raw) ? Math.max(-1, Math.min(1, raw)) : 0;
     const sample = clamped < 0 ? Math.round(clamped * 32768) : Math.round(clamped * 32767);
-    buf.writeInt16LE(Math.max(-32768, Math.min(32767, sample)), 44 + i * 2);
+    out.writeInt16LE(Math.max(-32768, Math.min(32767, sample)), i * 2);
   }
-  return buf;
+  return out;
+}
+
+/**
+ * Encode 16 kHz mono Float32 PCM into a standard 16-bit signed PCM RIFF/WAV buffer.
+ * @param {ArrayBuffer | Float32Array} pcm
+ * @returns {Buffer}
+ */
+export function encodeWav16k(pcm) {
+  const data = encodePcmInt16(pcm);
+  return Buffer.concat([buildWavHeader(data.byteLength), data]);
+}
+
+function patchWavSizes(fd, dataBytes) {
+  const sizeBuf = Buffer.allocUnsafe(4);
+  sizeBuf.writeUInt32LE(36 + dataBytes, 0);
+  fs.writeSync(fd, sizeBuf, 0, 4, 4);
+  sizeBuf.writeUInt32LE(dataBytes, 0);
+  fs.writeSync(fd, sizeBuf, 0, 4, 40);
+}
+
+/**
+ * Crash-safe streaming WAV writer. Opens the .wav file on start, appends every
+ * incoming PCM chunk directly to disk, patches the RIFF/data header lengths,
+ * and calls fsyncSync after each chunk so a crash, cancel, or power cut still
+ * leaves a valid playable .wav containing everything recorded up to the last chunk.
+ *
+ * @param {{
+ *   dir?: string,
+ *   promptPrefix?: string,
+ *   now?: Date,
+ * }} [options]
+ */
+export function createWavStreamWriter(options = {}) {
+  const dir =
+    options.dir ||
+    process.env.VOICE_CLIP_DIR ||
+    path.join(os.tmpdir(), "t3-voice-clips");
+  fs.mkdirSync(dir, { recursive: true });
+
+  const filePath = path.join(dir, buildClipFilename(options.now));
+  const prefix = options.promptPrefix ?? "Listen to my voice note and respond:";
+  const maxDataBytes = MAX_PCM_BYTES / 2;
+  const fd = fs.openSync(filePath, "w+");
+  let dataBytes = 0;
+  let closed = false;
+
+  fs.writeSync(fd, buildWavHeader(0), 0, 44, 0);
+  fs.fsyncSync(fd);
+
+  return {
+    filePath,
+    get dataBytes() {
+      return dataBytes;
+    },
+    append(pcm) {
+      if (closed) return dataBytes;
+      const chunk = encodePcmInt16(pcm);
+      if (dataBytes + chunk.byteLength > maxDataBytes) {
+        throw new RangeError("Recording exceeds 10-minute maximum.");
+      }
+      fs.writeSync(fd, chunk, 0, chunk.byteLength, 44 + dataBytes);
+      dataBytes += chunk.byteLength;
+      patchWavSizes(fd, dataBytes);
+      fs.fsyncSync(fd);
+      return dataBytes;
+    },
+    finish({ cancelled = false, discard = false } = {}) {
+      if (!closed) {
+        closed = true;
+        try {
+          patchWavSizes(fd, dataBytes);
+          fs.fsyncSync(fd);
+        } finally {
+          fs.closeSync(fd);
+        }
+      }
+      const hasAudio = dataBytes >= MIN_PCM_BYTES / 2;
+      if (!hasAudio || discard) {
+        try {
+          fs.unlinkSync(filePath);
+        } catch {}
+        return { filePath, dataBytes, kept: false, prompt: "" };
+      }
+      return {
+        filePath,
+        dataBytes,
+        kept: true,
+        prompt: cancelled ? "" : `${prefix} ${filePath}`,
+      };
+    },
+  };
 }
 
 /**

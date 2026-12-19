@@ -14,12 +14,14 @@ Voice dictation into coding agents usually runs through speech-to-text (Whisper 
 This pattern uses a **local file-path handoff** rather than native multimodal audio attachments:
 
 ```
-Mic (AudioWorklet, 16 kHz mono Float32 PCM)
-  └─ Stop + 300ms tail buffer (prevents clipping the last syllable)
-       └─ Local bridge (Electron IPC or local HTTP endpoint)
-            └─ Encode 16-bit PCM RIFF/WAV -> save to VOICE_CLIP_DIR/<stamp>-<id>.wav
-                 └─ Insert into composer: "Listen to my voice note and respond: <path>.wav"
-                      └─ Multimodal agent reads the local .wav file directly
+Mic (AudioWorklet, 16 kHz mono Float32 PCM, ~100ms chunks)
+  -> Record start: open VOICE_CLIP_DIR/<stamp>-<id>.wav on disk immediately (44-byte WAV header + fsync)
+  -> Every ~100ms chunk: append 16-bit PCM directly to disk, patch RIFF/data sizes, fsync
+       (so app glitches, accidental cancels, or power loss still leave a valid playable .wav)
+  -> Stop + 300ms tail buffer (prevents clipping the last syllable)
+  -> Finalize handle (never delete real audio on cancel)
+  -> Insert into composer: "Listen to my voice note and respond: <path>.wav"
+  -> Multimodal agent reads the local .wav file directly
 ```
 
 Why this tradeoff works today:
